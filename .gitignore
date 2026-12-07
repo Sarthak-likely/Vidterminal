@@ -1,0 +1,20 @@
+# Rendered outputs and sample media
+/outputs/
+/examples/
+
+# Bundled/downloaded third-party engine binaries
+/engines/filmcraft/
+
+# Compiled TUI binary
+/vidterminal-tui
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Media artifacts
+*.mp4
+
+# OS / editor junk
+.DS_Store
+*.log
