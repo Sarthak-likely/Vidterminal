@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import filmcraft_backend as bridge
+from vidterminal_core import filmcraft_backend as bridge
 import vidterminal as vt
 
 

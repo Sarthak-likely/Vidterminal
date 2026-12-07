@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import unittest
 
-import editor_effects as fx
+from vidterminal_core import editor_effects as fx
 import vidterminal as vt
 
 

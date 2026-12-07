@@ -6,7 +6,7 @@ When the user asks for a video, write a [`.film` storyboard](DSL.md), render it,
 2. Run `vidterminal guide` for the DSL and `vidterminal effects` for supported presets. `vidterminal template --format film --narrated` prints a starting point. Do not generate raw FFmpeg syntax. Use local assets supplied by the user or generated backgrounds and titles.
 3. Run `vidterminal check project.film` and fix any errors. Then run `vidterminal render project.film -o movie.mp4 --json`. Read the returned `output` path and give it to the user. Errors exit nonzero; progress and warnings go to stderr.
 
-For repositories outside Vidterminal, explicitly ask the agent to use Vidterminal, or copy the [portable agent skill](skills/vidterminal/SKILL.md) into a skill directory supported by your client. Different clients discover skills in different locations.
+For repositories outside Vidterminal, explicitly ask the agent to use Vidterminal, or copy the [portable agent skill](../skills/vidterminal/SKILL.md) into a skill directory supported by your client. Different clients discover skills in different locations.
 
 For native `.fcproj` edits or FilmCraft-only features, use [the FilmCraft engine](FILMCRAFT.md), not invented `.film` directives. Run `vidterminal filmcraft-status`, discover commands with `vidterminal filmcraft commands --json`, and inspect the native project before editing.
 

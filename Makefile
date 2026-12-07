@@ -3,7 +3,7 @@ CC := $(shell command -v tcc || command -v gcc)
 endif
 CFLAGS ?= -O2 -Wall -Wextra
 
-vidterminal-tui: vidterminal_tui.c ncursespp.h
+vidterminal-tui: tui/vidterminal_tui.c tui/ncursespp.h
 	$(CC) -std=gnu11 $(CFLAGS) $(LDFLAGS) -o $@ $< -lm
 
 BINDIR ?= $(HOME)/.local/bin

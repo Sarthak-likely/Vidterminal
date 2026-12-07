@@ -34,4 +34,4 @@ scene "Interview" 4s
 - RGB curves accept a named `preset` or channel points in quoted `x/y` pairs. Input and output are fractions from 0 to 1, and input coordinates must increase. Use `master`, `red`, `green` and/or `blue`.
 - `.cube` files are local assets, resolved relative to the storyboard. Keyers use the already established overlay position, width, timing and opacity. Exact Ultra Key controls, track matte routing, arbitrary effect masks and animated effect parameters are not implemented here.
 
-Try [`examples/effects.film`](examples/effects.film) with `vidterminal render examples/effects.film -o outputs/native-effects.mp4 --json`.
+Try the effects on your own footage with `vidterminal effects` for the parameter catalog, or build a storyboard from `vidterminal template --format film` and add `effect`/`overlay-fx` lines.

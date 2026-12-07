@@ -13,18 +13,14 @@ import sys
 import tempfile
 from pathlib import Path
 
-if __package__:
-    from .film_dsl import parse_film
-    from . import filmcraft_backend
-    from .subtitle_tracks import make_srt, read_srt, speech_cues
-    from . import editor_effects as fx
-else:
-    from film_dsl import parse_film
-    import filmcraft_backend
-    from subtitle_tracks import make_srt, read_srt, speech_cues
-    import editor_effects as fx
-
 HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+from vidterminal_core.film_dsl import parse_film
+from vidterminal_core import filmcraft_backend
+from vidterminal_core.subtitle_tracks import make_srt, read_srt, speech_cues
+from vidterminal_core import editor_effects as fx
 ENCODE = ['-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'veryfast', '-crf', '20', '-threads', '2']
 TTS_STEPS = 8
 EXPORT_SIZES = {'720p': (1280, 720), '1080p': (1920, 1080), '1440p': (2560, 1440), '2160p': (3840, 2160)}
@@ -405,7 +401,9 @@ def check_overlap(scenes, i, length):
 
 
 def supertonic_command():
-    script = os.getenv('SUPERTONIC_TTS') or str(Path.home() / 'supertonic/supertonic_tts.py')
+    bundled = HERE / 'supertonic' / 'supertonic_tts.py'
+    script = os.getenv('SUPERTONIC_TTS') or str(bundled if bundled.is_file()
+                                                 else Path.home() / 'supertonic/supertonic_tts.py')
     if not Path(script).is_file():
         if os.getenv('SUPERTONIC_TTS'):
             return None
@@ -1011,17 +1009,14 @@ def main(argv=None):
             print_json(catalog_json())
             return 0
         if args.action == 'guide':
-            sys.stdout.write((HERE / 'DSL.md').read_text(encoding='utf-8'))
+            sys.stdout.write((HERE / 'docs' / 'DSL.md').read_text(encoding='utf-8'))
             return 0
         if args.action == 'template':
             example = 'narrated' if args.narrated else 'quickstart'
-            sys.stdout.write((HERE / 'examples' / f'{example}.{args.format}').read_text(encoding='utf-8'))
+            sys.stdout.write((HERE / 'templates' / f'{example}.{args.format}').read_text(encoding='utf-8'))
             return 0
         if args.action == 'mcp':
-            if __package__:
-                from .agent_mcp import serve
-            else:
-                from agent_mcp import serve
+            from vidterminal_core.agent_mcp import serve
             return serve(compile_film, inspect_film, render_film, catalog_json, HERE)
         base = film = None
         if args.action == 'make':

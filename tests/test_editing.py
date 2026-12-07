@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 import vidterminal as vt
-from subtitle_tracks import make_srt, read_srt, speech_cues
+from vidterminal_core.subtitle_tracks import make_srt, read_srt, speech_cues
 
 
 class CaptionUnitTests(unittest.TestCase):

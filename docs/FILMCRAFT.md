@@ -14,7 +14,7 @@ vidterminal filmcraft describe timeline.place
 vidterminal filmcraft export --list-presets
 ```
 
-`vidterminal filmcraft …` forwards its arguments and exit status unchanged. That includes `exec`, JSONL `run`, `inspect`, project import/export, preview, and all engine commands installed with that version. The Python entry point is `from filmcraft_backend import run_filmcraft`; pass an argument list and ordinary `subprocess.run` options.
+`vidterminal filmcraft …` forwards its arguments and exit status unchanged. That includes `exec`, JSONL `run`, `inspect`, project import/export, preview, and all engine commands installed with that version. The Python entry point is `from vidterminal_core.filmcraft_backend import run_filmcraft`; pass an argument list and ordinary `subprocess.run` options.
 
 ## Edit a native project
 

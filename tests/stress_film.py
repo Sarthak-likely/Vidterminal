@@ -159,7 +159,8 @@ def main():
     parser.add_argument('--write-film', action='store_true', help='regenerate examples/stress-test.film')
     parser.add_argument('--real-speech', action='store_true', help='use the installed Supertonic model instead of a WAV fixture')
     args = parser.parse_args()
-    if args.write_film:
+    if args.write_film or not STORYBOARD.is_file():
+        STORYBOARD.parent.mkdir(parents=True, exist_ok=True)
         STORYBOARD.write_text(project_text(), encoding='utf-8')
     prepare()
     if args.prepare_only:

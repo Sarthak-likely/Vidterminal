@@ -57,7 +57,7 @@ def serve(compile_film, inspect_film, render_film, catalog_json, here):
     def call_tool(name, args):
         validate_arguments(name, args)
         if name == 'vidterminal_guide':
-            return {'ok': True, 'syntax': (here / 'DSL.md').read_text(encoding='utf-8'), 'effects': catalog_json()}
+            return {'ok': True, 'syntax': (here / 'docs' / 'DSL.md').read_text(encoding='utf-8'), 'effects': catalog_json()}
         base = Path(args.get('base_dir', '.')).resolve()
         if not base.is_dir():
             raise ValueError(f'base_dir is not a directory: {base}')
